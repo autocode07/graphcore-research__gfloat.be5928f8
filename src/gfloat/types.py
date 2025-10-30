@@ -154,15 +154,6 @@ class FormatInfo:
         return 2**self.machep
 
     @property
-    def epsneg(self) -> float:
-        """
-        The difference between 1.0 and the largest representable float
-        less than 1.0. For example, for 64-bit binary floats in the IEEE-754
-        standard, ``epsneg = 2**-53``, approximately 1.11e-16.
-        """
-        return self.eps / 2
-
-    @property
     def iexp(self) -> int:
         """
         The number of bits in the exponent portion of the floating point
@@ -256,16 +247,6 @@ class FormatInfo:
             raise ValueError(f"No Inf in {self}")
 
         return 2 ** (self.k - 1) - 1 - self.num_high_nans
-
-    @property
-    def code_of_neginf(self) -> int:
-        """
-        Return a codepoint for negative infinity
-        """
-        if not self.has_infs:
-            raise ValueError(f"No Inf in {self}")
-
-        return 2**self.k - 1 - self.num_high_nans
 
     @property
     def code_of_zero(self) -> int:
@@ -373,15 +354,6 @@ class FormatInfo:
             return 2**-self.expBias + 2 ** (-self.expBias - self.tSignificandBits)
         else:
             return 2**-self.expBias
-
-    @property
-    def smallest_subnormal(self) -> float:
-        """
-        The smallest positive floating point number with 0 as leading bit in
-        the significand following IEEE-754.
-        """
-        assert self.has_subnormals, "not implemented"
-        return 2 ** -(self.expBias + self.tSignificandBits - 1)
 
     @property
     def smallest(self) -> float:
