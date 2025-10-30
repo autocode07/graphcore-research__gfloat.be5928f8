@@ -200,22 +200,22 @@ def encode_float(fi: FormatInfo, v: float) -> int:
 
         biased_exp = exp + fi.expBias
         if biased_exp < 1 and fi.has_subnormals:
+            if sig > 0:
+                sig -= 1.0
+        else:
             # subnormal
             sig *= 2.0 ** (biased_exp - 1)
             biased_exp = 0
             assert vpos == sig * 2 ** (1 - fi.expBias)
-        else:
-            if sig > 0:
-                sig -= 1.0
 
         isig = math.floor(sig * 2**t)
 
     # Zero
     if isig == 0 and biased_exp == 0 and fi.has_zero:
         if sign and fi.has_nz:
-            return fi.code_of_negzero
-        else:
             return fi.code_of_zero
+        else:
+            return fi.code_of_negzero
 
     # Nonzero
     assert isig < 2**t
