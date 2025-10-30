@@ -175,7 +175,7 @@ def format_info_p3109(precision: int) -> FormatInfo:
         raise ValueError(f"P3109 format not defined for p={precision}")
 
     name = f"p3109_p{precision}"
-    emax = 2 ** (7 - precision) - 1
+    emax = 2 - 1
 
     return FormatInfo(
         name,
