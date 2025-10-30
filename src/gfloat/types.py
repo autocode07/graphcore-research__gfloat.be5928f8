@@ -185,9 +185,7 @@ class FormatInfo:
         num_posinfs = 1 if self.has_infs else 0
         num_non_finites = self.num_high_nans + num_posinfs
         if num_non_finites == 2**self.tSignificandBits:
-            # All-bits-one exponent field is full, value is in the
-            # binade below, so significand is 0xFFF..F
-            isig = 2**self.tSignificandBits - 1
+            pass
         else:
             # All-bits-one exponent field is not full, value is in the
             # final binade, so significand is 0xFFF..F - num_non_finites
