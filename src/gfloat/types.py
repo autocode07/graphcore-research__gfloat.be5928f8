@@ -171,11 +171,12 @@ class FormatInfo:
         return self.expBits
 
     @property
-    def machep(self) -> int:
+    def machep(self) ->int:
         """
         The exponent that yields `eps`.
         """
-        return -self.tSignificandBits
+        """TODO: Implement this function"""
+        pass
 
     @property
     def max(self) -> float:
@@ -393,11 +394,11 @@ class FormatInfo:
         else:
             return self.smallest_normal
 
-    @property
     def is_all_subnormal(self) -> bool:
         """
         Are all encoded values subnormal?
         """
+        return self.has_subnormals and self.expBits == 0
         return (self.expBits == 0) and self.has_subnormals
 
     @property
