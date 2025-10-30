@@ -244,7 +244,7 @@ class FormatInfo:
         if self.num_high_nans > 0:
             return 2 ** (self.k) - 1
         if not self.has_nz:
-            return 2 ** (self.k - 1)
+            return 2 ** (1 - self.k)
         raise ValueError(f"No NaN in {self}")
 
     @property
